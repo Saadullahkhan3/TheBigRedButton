@@ -18,6 +18,7 @@ class Box {
 
         this.imageSrc = imageSrc;
         this.img = new Image();
+		// this.img_arr = ["./../assets/sprits/player/model1/f1.png", "./../assets/sprits/player/model1/f2.png"]
         this.img.src = this.imageSrc;
         this.img.onload = () => {
             this.loaded = true;
@@ -48,8 +49,8 @@ class Box {
             );
         } else {
         }
-        c.strokeStyle = this.color;
-        c.strokeRect(this.position.x, this.position.y, this.width, this.height);
+        // c.strokeStyle = this.color;
+        // c.strokeRect(this.position.x, this.position.y, this.width, this.height);
     }
 
     update() {
@@ -68,6 +69,11 @@ class Box {
 	}
 }
 
+// SCORING SYSTEM
+/*
+I am thinking to check enemy 
+*/
+
 const canvas = document.querySelector("canvas");
 const c = canvas.getContext("2d");
 
@@ -84,6 +90,9 @@ const center = {
 
 GROUND_Y = innerHeight - 200
 GROUND_X = 0
+function scrollAnime(canvaElem){
+	canvaElem.position.x -= 5;
+}
 const ground = new Box({
 	width: innerWidth,
 	height: 200,
@@ -92,15 +101,36 @@ const ground = new Box({
         y: GROUND_Y,
     },
     color: "orange",
-    imageSrc: "./../assets/ground.jpg",
+    imageSrc: "./../assets/ground2.jpg",
 });
+const ground2 = new Box({
+	width: innerWidth,
+	height: 200,
+    position: {
+        x: innerWidth - 5,
+        y: GROUND_Y,
+    },
+    color: "orange",
+    imageSrc: "./../assets/ground2.jpg",
+});
+const ground3 = new Box({
+	width: innerWidth,
+	height: 200,
+    position: {
+        x: innerWidth * 2,
+        y: GROUND_Y,
+    },
+    color: "orange",
+    imageSrc: "./../assets/ground2.jpg",
+});
+scrollAnime(ground)
 const box1 = new Box({
     position: {
         x: center.x - 350,
         y: GROUND_Y - 100,
     },
     color: "red",
-    imageSrc: "./../assets/sprits/player/model1/f1.png",
+    imageSrc: "./../assets/sprits/player/model2/f3c2.png",
 });
 
 const box2 = new Box({
@@ -109,18 +139,16 @@ const box2 = new Box({
 		y: GROUND_Y - 100,
     },
     color: "blue",
-    imageSrc: "./../assets/sprits/player/model1/f5.png",
+    imageSrc: "./../assets/OIP.webp",
 });
 
-
-
-// c.fillStyle = "rgb(39,39,42)";
-// c.fillRect(0, 0, canvas.width, canvas.height);
 
 // draw boxes
 box1.draw();
 box2.draw();
 ground.draw();
+ground2.draw();
+ground3.draw();
 
 
 function collision({ box1, box2 }) {
@@ -134,56 +162,53 @@ function collision({ box1, box2 }) {
 
 
 holding = false;
-y2 = box2.position.y;
+
 function animate() {
     c.clearRect(0, 0, canvas.width, canvas.height);
-    window.requestAnimationFrame(animate);
 
-    // c.fillStyle = "rgb(54, 54, 61)";
-    // c.fillRect(0, 0, canvas.width, canvas.height);
+	window.requestAnimationFrame(animate);
 
     box1.draw();
     box2.draw();
+	scrollAnime(ground)
+	scrollAnime(ground2)
+	scrollAnime(ground3)
 	ground.draw();
+	ground2.draw();
+	ground3.draw();
+	if(ground.position.x <= -innerWidth){
+		ground.position.x += innerWidth * 2
+	} 
+	if(ground2.position.x <= -innerWidth){
+		ground2.position.x += innerWidth * 2
+	} 
+	if(ground3.position.x <= -innerWidth){
+		ground3.position.x += innerWidth * 2
+	} 
 
     if (holding) {
-        // box1.position.x++;
         box1.update();
     } else {
-		// box1.velocity.x = 0;
-        // box1.updateFrameStatus = true;
         box1.clearUpdate();
     }
 	
     if (collision({ box1, box2 })) {
-		// box1.color = "green";
-        // box2.color = "green";
-        box2.updateImg("./../assets/sprits/player/model1/dead.png");
+        box1.updateImg("./../assets/sprits/player/model2/f4c.png");
         box1.position.x = box2.position.x - box2.width;
-		// box1.clearUpdate();
     }
 }
 
-// function frames(){
-//   setInterval(animate(), 10000000)
-// }
-// frames()
-
 animate();
+
 // Only activate when button is holded
 let redbutton = document.getElementById("redButton");
 redbutton.addEventListener("mouseup", () => {
-    // clearInterval(holder);
     holding = false;
-    // animate();
 });
 redbutton.addEventListener("mousedown", 
 	() => {
-    // holder = setInterval(() => {
         holding = true;
         console.log("WOW");
-
-    // }, 100);
 });
 
 

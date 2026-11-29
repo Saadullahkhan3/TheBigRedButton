@@ -13,17 +13,25 @@ html {
 main{
     width: 100%;
     height: 100%;
-    background-image: "./assets/sprits/player/model1/f5.png";
-    background-image: url("./../assets/bg.webp");
-    background-size: cover;
-    background-position: center;
-    /* background-repeat: no-repeat; */
+    background-image: url("./../assets/bg2.png");
+    /* background-image: url("./../assets/bg.webp"); */
+    background-size: auto 100%;
+    background-position: 0 0;
+    animation: bg-scroll 128s linear infinite;
+    background-repeat: repeat-x;
 }
 /* canvas{
     width: 100%;
     height: 100%;
 } */
-
+@keyframes bg-scroll {
+    from{
+        background-position-x: 0;
+    }
+    to {
+        background-position-x: calc(var(--tile-w) * -1);;
+    }
+}
 img {
     image-rendering: crisp-edges !important;
     image-rendering: pixelated !important; 
@@ -32,14 +40,20 @@ img {
     image-rendering: pixelated !important;
 }
 #redButton {
-    width: 100px;
-    height: 100px;
+    width: 120px;
+    height: 120px;
+    border: brown 2px solid;
     border-radius: 50%;
-    background: red;
+    background: radial-gradient(rgb(229, 11, 11), rgb(141, 36, 36), rgb(157, 37, 37));
     color: white;
     font: 24px;
     position: absolute;
     z-index: 999;
     bottom: 120px;
     right: 120px
+
+}
+#redButton:hover{
+    scale: 1.1;
+    transition: all 0.15s ease-out 0s;
 }
