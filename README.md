@@ -5,6 +5,8 @@ Link: https://saadullahkhan3.github.io/TheBigRedButton/
 
 ![Preview image](./assets/bigredbutton-homepage-v1.png)
 
+> Keep Holding the Big Red Button to move the sunny man, his sun-glasses will broke and his mouth will get opened
+
 What the Ultimate Big Red Button do? it moves the sunny man crashs into the brick.
 
 Currently, this is it, but I have future plans for this project. Most probably procedural-generated levels on-the-fly. Jumping mechanism, gravity too.
