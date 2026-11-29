@@ -1,3 +1,20 @@
+function getBaseURL(){
+	const {origin, path} = window.location;
+	
+	// running on server
+	if (origin.startsWith("https")){
+		return window.location.href;
+	} else {
+		return `./`;
+	}
+}
+const baseURL = getBaseURL();
+
+function getFullURL(path){
+	console.log("Debug URL: ", baseURL + path);
+	return baseURL + path;
+}
+
 class Box {
     constructor({
         position = { x: 0, y: 0 },
@@ -16,7 +33,8 @@ class Box {
 		this.speed = speed; // controls how many steps takes in one sec
         this.loaded = false;
 
-        this.imageSrc = imageSrc;
+        // this.imageSrc = imageSrc;
+		this.imageSrc = getFullURL(imageSrc);
         this.img = new Image();
 		// this.img_arr = ["./../assets/sprits/player/model1/f1.png", "./../assets/sprits/player/model1/f2.png"]
         this.img.src = this.imageSrc;
@@ -32,8 +50,8 @@ class Box {
 		this.updateFrameStatus = false;
     }
     updateImg(imageSrc) {
-        if (imageSrc == this.imageSrc) return;
-        this.imageSrc = imageSrc;
+        if (getFullURL(imageSrc) == this.imageSrc) return;
+        this.imageSrc = getFullURL(imageSrc);
         this.img.src = this.imageSrc;
         // this.loaded = false
     }
@@ -101,7 +119,7 @@ const ground = new Box({
         y: GROUND_Y,
     },
     color: "orange",
-    imageSrc: "./../assets/ground2.jpg",
+    imageSrc: "assets/ground2.jpg",
 });
 const ground2 = new Box({
 	width: innerWidth,
@@ -111,7 +129,7 @@ const ground2 = new Box({
         y: GROUND_Y,
     },
     color: "orange",
-    imageSrc: "./../assets/ground2.jpg",
+    imageSrc: "assets/ground2.jpg",
 });
 const ground3 = new Box({
 	width: innerWidth,
@@ -121,7 +139,7 @@ const ground3 = new Box({
         y: GROUND_Y,
     },
     color: "orange",
-    imageSrc: "./../assets/ground2.jpg",
+    imageSrc: "assets/ground2.jpg",
 });
 scrollAnime(ground)
 const box1 = new Box({
@@ -130,7 +148,7 @@ const box1 = new Box({
         y: GROUND_Y - 100,
     },
     color: "red",
-    imageSrc: "./../assets/sprits/player/model2/f3c2.png",
+    imageSrc: "assets/sprits/player/model2/f3c2.png",
 });
 
 const box2 = new Box({
@@ -139,7 +157,7 @@ const box2 = new Box({
 		y: GROUND_Y - 100,
     },
     color: "blue",
-    imageSrc: "./../assets/OIP.webp",
+    imageSrc: "assets/OIP.webp",
 });
 
 
@@ -193,7 +211,7 @@ function animate() {
     }
 	
     if (collision({ box1, box2 })) {
-        box1.updateImg("./../assets/sprits/player/model2/f4c.png");
+        box1.updateImg("assets/sprits/player/model2/f4c.png");
         box1.position.x = box2.position.x - box2.width;
     }
 }
