@@ -9,6 +9,8 @@ Link: https://saadullahkhan3.github.io/TheBigRedButton/
 
 What the Ultimate Big Red Button do? it moves the sunny man crashs into the brick.
 
+One more thing! the sunny man/player was smooth, i made him stepped, Why? because I thought the game i am thinking require/prefer stepped animation and in my opinion in this way it is more easy to control the player.
+
 Currently, this is it, but I have future plans for this project. Most probably procedural-generated levels on-the-fly. Jumping mechanism, gravity too.
 
 HTML canvas are used for collision detection and for sprits. I found a blog about it which i used to make this project
