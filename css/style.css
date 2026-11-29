@@ -40,6 +40,6 @@ img {
     font: 24px;
     position: absolute;
     z-index: 999;
-    top: 100px;
-    left: 100px
+    bottom: 120px;
+    right: 120px
 }
