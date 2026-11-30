@@ -109,7 +109,7 @@ const center = {
 GROUND_Y = innerHeight - 200
 GROUND_X = 0
 function scrollAnime(canvaElem){
-	canvaElem.position.x -= 5;
+	canvaElem.position.x -= 2;
 }
 const ground = new Box({
 	width: innerWidth,
