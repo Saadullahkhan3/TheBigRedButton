@@ -1,6 +1,6 @@
 const mainEl = document.querySelector("main");
 const img = new Image();
-img.src = "./../assets/bg2.png";
+img.src = getFullURL("assets/bg2.png");
 
 const setBgWidth = () => {
   if (!img.naturalHeight) return;
