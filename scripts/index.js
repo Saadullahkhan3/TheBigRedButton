@@ -1,3 +1,7 @@
+GROUND_Y = innerHeight - 200
+GROUND_X = 0
+
+
 function getBaseURL(){
 	const {origin, path} = window.location;
 	
@@ -22,8 +26,9 @@ class Box {
         width = 100,
         height = 100,
         velocity = { x: 30, y: 0 },
-		speed = 250,
+		speed = 100,
         imageSrc,
+        gravityEnabled = false,
     }) {
         this.position = position;
         this.width = width;
@@ -32,6 +37,8 @@ class Box {
         this.velocity = velocity;
 		this.speed = speed; // controls how many steps takes in one sec
         this.loaded = false;
+
+        this.gravityEnabled = gravityEnabled;
 
         // this.imageSrc = imageSrc;
 		this.imageSrc = getFullURL(imageSrc);
@@ -57,6 +64,15 @@ class Box {
     }
 
     draw() {
+        if (this.gravityEnabled){
+            let temp = this.position.y + 1;
+            if (temp == (GROUND_Y - 100)){
+                console.log("BOOM");
+            } else {
+                this.position.y = temp;
+                console.log("DROP");
+            }
+        }
         if (this.loaded) {
             c.drawImage(
                 this.img,
@@ -106,8 +122,7 @@ const center = {
     y: canvas.height / 2,
 };
 
-GROUND_Y = innerHeight - 200
-GROUND_X = 0
+
 function scrollAnime(canvaElem){
 	canvaElem.position.x -= 2;
 }
@@ -145,10 +160,12 @@ scrollAnime(ground)
 const box1 = new Box({
     position: {
         x: center.x - 350,
-        y: GROUND_Y - 100,
+        y: 100,
+        // y: GROUND_Y - 100,
     },
     color: "red",
     imageSrc: "assets/sprits/player/model2/f3c2.png",
+    gravityEnabled: true,
 });
 
 const box2 = new Box({

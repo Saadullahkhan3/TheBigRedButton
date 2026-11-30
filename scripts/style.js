@@ -1,3 +1,5 @@
+// import { getFullURL } from "index.js"
+
 const mainEl = document.querySelector("main");
 const img = new Image();
 img.src = getFullURL("assets/bg2.png");
