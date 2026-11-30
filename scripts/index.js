@@ -1,6 +1,8 @@
 GROUND_Y = innerHeight - 200
 GROUND_X = 0
 
+PLAYER_STEP_X = 30
+PLAYER_STEP_Y = 30
 
 function getBaseURL(){
 	const {origin, path} = window.location;
@@ -25,10 +27,11 @@ class Box {
         color = "red",
         width = 100,
         height = 100,
-        velocity = { x: 30, y: 0 },
+        velocity = { x: 30, y: 30 },
 		speed = 100,
         imageSrc,
         gravityEnabled = false,
+        repeat = false, // false = stretch, true / "repeat" / "repeat-y" / "repeat-x" = tile
     }) {
         this.position = position;
         this.width = width;
@@ -39,6 +42,8 @@ class Box {
         this.loaded = false;
 
         this.gravityEnabled = gravityEnabled;
+
+        this.repeat = repeat;
 
         // this.imageSrc = imageSrc;
 		this.imageSrc = getFullURL(imageSrc);
@@ -66,21 +71,38 @@ class Box {
     draw() {
         if (this.gravityEnabled){
             let temp = this.position.y + 1;
-            if (temp == (GROUND_Y - 100)){
-                console.log("BOOM");
+            if (temp >= (GROUND_Y - 100)){
+                // console.log("BOOM");
+                // this.position.y
             } else {
                 this.position.y = temp;
-                console.log("DROP");
+                // console.log("DROP");
             }
         }
         if (this.loaded) {
-            c.drawImage(
-                this.img,
-                this.position.x,
-                this.position.y,
-                this.width,
-                this.height,
-            );
+            if (this.repeat){
+                const tileW = this.width; // or a fixed tile size like 100
+                const tileH = this.width; // square tiles matching width, or another value
+                c.save();
+                c.beginPath();
+                c.rect(this.position.x, this.position.y, this.width, this.height);
+                c.clip();
+
+                for (let x = this.position.x; x < this.position.x + this.width; x += tileW) {
+                    for (let y = this.position.y; y < this.position.y + this.height; y += tileH) {
+                        c.drawImage(this.img, x, y, tileW, tileH);
+                    }
+                }
+                c.restore();
+            } else {
+                c.drawImage(
+                    this.img,
+                    this.position.x,
+                    this.position.y,
+                    this.width,
+                    this.height,
+                );
+            }
         } else {
         }
         // c.strokeStyle = this.color;
@@ -89,10 +111,17 @@ class Box {
 
     update() {
 		if (!this.updateFrameStatus) {
-			this.updateFrameStatus = true
+            this.updateFrameStatus = true
 			this.updateFrame = setTimeout(()=>{
-				this.position.x += this.velocity.x;
-				this.position.y += this.velocity.y;
+                this.position.x += this.velocity.x;
+                
+                let temp2 = this.position.y + this.velocity.y;
+                if (temp2 >= (GROUND_Y - 100) ){
+                    temp2 = GROUND_Y - 100
+                } else {
+                    this.position.y = temp2 
+                }
+                // console.log(temp2)
 				this.updateFrameStatus = false
 			}, this.speed)
 		}
@@ -140,7 +169,7 @@ const ground2 = new Box({
 	width: innerWidth,
 	height: 200,
     position: {
-        x: innerWidth - 5,
+        x: innerWidth ,
         y: GROUND_Y,
     },
     color: "orange",
@@ -156,8 +185,8 @@ const ground3 = new Box({
     color: "orange",
     imageSrc: "assets/ground2.jpg",
 });
-scrollAnime(ground)
-const box1 = new Box({
+// scrollAnime(ground)
+const player = new Box({
     position: {
         x: center.x - 350,
         y: 100,
@@ -166,6 +195,7 @@ const box1 = new Box({
     color: "red",
     imageSrc: "assets/sprits/player/model2/f3c2.png",
     gravityEnabled: true,
+    // gravityEnabled: false,
 });
 
 const box2 = new Box({
@@ -175,23 +205,41 @@ const box2 = new Box({
     },
     color: "blue",
     imageSrc: "assets/OIP.webp",
+    velocity: {x: -4, y: 0},
+    speed: 100,
 });
-
+const wall = new Box({
+    height: 500,
+	position: {
+		x: 1500,
+		y: GROUND_Y - 500,
+    },
+    // color: "blue",
+    imageSrc: "assets/OIP.webp",
+    velocity: {x: -4, y: 0},
+    speed: 100,
+    repeat: "repeat-y",
+});
+console.log(wall.height);
+console.log(wall.height);
+console.log(wall.height);
+console.log(wall.height);
 
 // draw boxes
-box1.draw();
+player.draw();
 box2.draw();
+wall.draw();
 ground.draw();
 ground2.draw();
 ground3.draw();
 
 
-function collision({ box1, box2 }) {
+function collision({ player, box2 }) {
     return (
-        box1.position.x + box1.width >= box2.position.x && // box1 right collides with box2 left
-        box2.position.x + box2.width >= box1.position.x && // box2 right collides with box1 left
-        box1.position.y + box1.height >= box2.position.y && // box1 bottom collides with box2 top
-        box2.position.y + box2.height >= box1.position.y // box1 top collides with box2 bottom
+        player.position.x + player.width >= box2.position.x && // player right collides with box2 left
+        box2.position.x + box2.width >= player.position.x && // box2 right collides with player left
+        player.position.y + player.height >= box2.position.y && // player bottom collides with box2 top
+        box2.position.y + box2.height >= player.position.y // player top collides with box2 bottom
     );
 }
 
@@ -203,8 +251,9 @@ function animate() {
 
 	window.requestAnimationFrame(animate);
 
-    box1.draw();
+    player.draw();
     box2.draw();
+    wall.draw();
 	scrollAnime(ground)
 	scrollAnime(ground2)
 	scrollAnime(ground3)
@@ -221,29 +270,73 @@ function animate() {
 		ground3.position.x += innerWidth * 2
 	} 
 
+    box2.update()
+    wall.update()
+
     if (holding) {
-        box1.update();
+        player.update();
     } else {
-        box1.clearUpdate();
+        player.clearUpdate();
     }
 	
-    if (collision({ box1, box2 })) {
-        box1.updateImg("assets/sprits/player/model2/f4c.png");
-        box1.position.x = box2.position.x - box2.width;
+    if (collision({ player, box2 })) {
+        player.updateImg("assets/sprits/player/model2/f4c.png");
+        player.position.x = box2.position.x - box2.width;
     }
 }
 
 animate();
 
+
+
 // Only activate when button is holded
-let redbutton = document.getElementById("redButton");
-redbutton.addEventListener("mouseup", () => {
-    holding = false;
-});
-redbutton.addEventListener("mousedown", 
-	() => {
-        holding = true;
-        console.log("WOW");
+let redbutton = document.querySelectorAll(".redButton");
+// console.log(Array.from(redbutton))
+
+
+Array.from(redbutton).forEach((redBtn) => {
+    const dir = redBtn.getAttribute("data-dir");
+    if (dir == "right"){
+        redBtn.addEventListener("mousedown", 
+            () => {
+                holding = true;
+                player.velocity.x = -30;
+                player.velocity.y = 0;
+            });
+            
+        } else if (dir == "left") {
+        redBtn.addEventListener("mousedown", 
+            () => {
+                holding = true;
+                player.velocity.x = 30;
+                player.velocity.y = 0;
+        });
+        
+    } else if (dir == "up") {
+        redBtn.addEventListener("mousedown", 
+            () => {
+                holding = true;
+                player.velocity.y = -30;
+                player.velocity.x = 0;
+        });
+        
+    } else if (dir == "down") {
+        redBtn.addEventListener("mousedown", 
+            () => {
+                holding = true;
+                player.velocity.y = 30;
+                player.velocity.x = 0;
+        });
+
+    }
+    redBtn.addEventListener("mouseup", () => {
+        holding = false;
+    });
+    // redBtn.addEventListener("mousedown", 
+    //     () => {
+    //         holding = true;
+    //         console.log("WOW");
+    // });
 });
 
 

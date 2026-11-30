@@ -39,21 +39,35 @@ img {
     image-rendering: -webkit-crisp-edges !important;
     image-rendering: pixelated !important;
 }
-#redButton {
-    width: 120px;
-    height: 120px;
+.redButton {
+    width: 80px;
+    height: 80px;
     border: brown 2px solid;
     border-radius: 50%;
     background: radial-gradient(rgb(229, 11, 11), rgb(141, 36, 36), rgb(157, 37, 37));
     color: white;
-    font: 24px;
+    font-size: 48px;
     position: absolute;
     z-index: 999;
     bottom: 120px;
-    right: 120px
-
 }
-#redButton:hover{
-    scale: 1.1;
-    transition: all 0.15s ease-out 0s;
+.redButton[data-dir = "left"]{
+    right: 120px;
+}
+.redButton[data-dir = "right"]{
+    right: 240px;
+}
+.redButton[data-dir = "up"]{
+    right: 180px;
+    bottom: 190px;
+    font-size: 64px;
+    padding-top: 10px;
+}
+.redButton[data-dir = "down"]{
+    right: 180px;
+    bottom: 50px;
+}
+.redButton:hover{
+    scale: 1.05;
+    transition: all 0.15s ease-in 0s;
 }
