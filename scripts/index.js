@@ -32,6 +32,7 @@ class Box {
         imageSrc,
         gravityEnabled = false,
         repeat = false, // false = stretch, true / "repeat" / "repeat-y" / "repeat-x" = tile
+        isPlayer = false,
     }) {
         this.position = position;
         this.width = width;
@@ -40,10 +41,12 @@ class Box {
         this.velocity = velocity;
 		this.speed = speed; // controls how many steps takes in one sec
         this.loaded = false;
-
+        
         this.gravityEnabled = gravityEnabled;
-
+        
         this.repeat = repeat;
+
+        this.isPlayer = isPlayer,
 
         // this.imageSrc = imageSrc;
 		this.imageSrc = getFullURL(imageSrc);
@@ -78,6 +81,13 @@ class Box {
                 this.position.y = temp;
                 // console.log("DROP");
             }
+        }
+        // Window bound
+        if (this.isPlayer){
+            console.log("B -> ", innerHeight - this.width, GROUND_Y - this.height)
+            this.position.x = Math.max(0, Math.min(this.position.x, innerWidth - this.width));
+            this.position.y = Math.max(0, Math.min(this.position.y, innerHeight - this.height));
+            // this.position.y = Math.max(0, Math.min(this.position.y, GROUND_Y - this.height));
         }
         if (this.loaded) {
             if (this.repeat){
@@ -196,6 +206,7 @@ const player = new Box({
     imageSrc: "assets/sprits/player/model2/f3c2.png",
     gravityEnabled: true,
     // gravityEnabled: false,
+    isPlayer: true,
 });
 
 const box2 = new Box({
@@ -205,8 +216,8 @@ const box2 = new Box({
     },
     color: "blue",
     imageSrc: "assets/OIP.webp",
-    velocity: {x: -4, y: 0},
-    speed: 100,
+    velocity: {x: -1, y: 0},
+    speed: 0,
 });
 const wall = new Box({
     height: 500,
@@ -216,8 +227,8 @@ const wall = new Box({
     },
     // color: "blue",
     imageSrc: "assets/OIP.webp",
-    velocity: {x: -4, y: 0},
-    speed: 100,
+    velocity: {x: -1, y: 0},
+    speed: 0,
     repeat: "repeat-y",
 });
 console.log(wall.height);
@@ -329,9 +340,10 @@ Array.from(redbutton).forEach((redBtn) => {
         });
 
     }
-    redBtn.addEventListener("mouseup", () => {
-        holding = false;
-    });
+    redBtn.addEventListener("mouseup", () => {holding = false;});
+    redBtn.addEventListener("pointerup", () => {holding = false;});
+    redBtn.addEventListener("pointerleave", () => {holding = false;});
+    redBtn.addEventListener("pointercancel", () => {holding = false;});
     // redBtn.addEventListener("mousedown", 
     //     () => {
     //         holding = true;
