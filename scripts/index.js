@@ -73,13 +73,9 @@ class Box {
 
     draw() {
         if (this.gravityEnabled){
-            let temp = this.position.y + 1;
-            if (temp >= (GROUND_Y - 100)){
-                // console.log("BOOM");
-                // this.position.y
-            } else {
-                this.position.y = temp;
-                // console.log("DROP");
+            let limitY = this.position.y + 1;
+            if (limitY <= (GROUND_Y - 100)){
+                this.position.y = limitY;
             }
         }
         // Window bound
@@ -125,13 +121,12 @@ class Box {
 			this.updateFrame = setTimeout(()=>{
                 this.position.x += this.velocity.x;
                 
-                let temp2 = this.position.y + this.velocity.y;
-                if (temp2 >= (GROUND_Y - 100) ){
-                    temp2 = GROUND_Y - 100
-                } else {
-                    this.position.y = temp2 
-                }
-                // console.log(temp2)
+                let limitY = this.position.y + this.velocity.y;
+                if (limitY >= (GROUND_Y - this.height) ){
+                    limitY = GROUND_Y - this.height;
+                } 
+                this.position.y = limitY;
+
 				this.updateFrameStatus = false
 			}, this.speed)
 		}
