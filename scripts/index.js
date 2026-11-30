@@ -46,7 +46,7 @@ class Box {
         
         this.repeat = repeat;
 
-        this.isPlayer = isPlayer,
+        this.isPlayer = isPlayer
 
         // this.imageSrc = imageSrc;
 		this.imageSrc = getFullURL(imageSrc);
