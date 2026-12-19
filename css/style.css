@@ -22,6 +22,7 @@ main{
     font-size: 32px;
     z-index: 99;
     padding: 10px;
+    text-align: center;
     border: brown 2px solid;
     border-radius: 20px;
     background: radial-gradient(rgb(229, 11, 11), rgb(141, 36, 36), rgb(157, 37, 37));
@@ -37,7 +38,6 @@ main{
     top: 40px;
     left: 80px;
 }
-
 #remaining_obs{
     top: 40px;
     right: 80px;
@@ -46,10 +46,6 @@ main{
     width: 250px;
     height: 250px;
     border: brown 3px solid;
-    border-radius: 20px;
-    font-size: 32px;
-    text-align: center;
-    padding: 10px;
     visibility: hidden;
     top: 50%;
     left: 50%;
