@@ -20,6 +20,71 @@ main{
     animation: bg-scroll 128s linear infinite;
     background-repeat: repeat-x;
 }
+.text{
+    font-size: 32px;
+    z-index: 99;
+    /* width: 80px;
+    height: 80px; */
+    padding: 10px;
+    border: brown 2px solid;
+    border-radius: 20px;
+    background: radial-gradient(rgb(229, 11, 11), rgb(141, 36, 36), rgb(157, 37, 37));
+    color: white;
+    position: absolute;
+    z-index: 999;
+}
+.control{
+    bottom: 50px;
+    left: 80px;
+}
+#score{
+    /* position:relative; */
+    top: 40px;
+    left: 80px;
+    /* bottom: 0; */
+    /* bottom: none !important; */
+}
+
+#remaining_obs{
+    top: 40px;
+    right: 80px;
+}
+#screen{
+    width: 250px;
+    height: 250px;
+    border: brown 3px solid;
+    border-radius: 20px;
+    font-size: 32px;
+    text-align: center;
+    /* display: flex;
+    align-items: center;
+    justify-content: center; */
+    padding: 10px;
+    visibility: hidden;
+    top: 50%;
+    left: 50%;
+    z-index: 999;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 100vmax hsla(0, 0%, 1%, 0.6);
+    /* padding-top: 40px; */
+}
+#screen button{
+    background: red;
+    color: white;
+}
+/* #screen::before{
+    display: var(--pseudo-display, block);
+    content: "";
+    width: 1000vh;
+    height: 1000vh;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -5;
+    background: hsla(0, 0%, 1%, 0.598);
+    visibility: var(--pseudo-visibility, hidden);
+} */
 /* canvas{
     width: 100%;
     height: 100%;
