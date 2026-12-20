@@ -365,6 +365,25 @@ function animate() {
 animate();
 
 
+// Background Sound
+BG_MUSIC_PLAYING = false
+const bg_audio = new Audio(getFullURL("assets/sounds/BG_www.chosic.com-download-audio-24706-Monplaisir_-_03_-_Level_0(chosic.com).mp3"));
+bg_audio.loop = true
+bg_audio.muted = true
+let bg_audio_btn = document.getElementById("play_sound");
+console.log(bg_audio_btn);
+
+bg_audio_btn.addEventListener("click", (e)=>{
+    if (!BG_MUSIC_PLAYING){
+        bg_audio.muted = false
+        bg_audio.play();
+        BG_MUSIC_PLAYING = true;
+    } else {
+        bg_audio.pause();
+        BG_MUSIC_PLAYING = false;
+    }
+});
+
 
 // Player Movement Controls
 

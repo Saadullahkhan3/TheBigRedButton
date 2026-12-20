@@ -34,6 +34,11 @@ main{
     bottom: 50px;
     left: 80px;
 }
+#play_sound{
+    top: 40px;
+    left: 50%;
+
+}
 #score{
     top: 40px;
     left: 80px;
@@ -101,7 +106,7 @@ img {
     right: 180px;
     bottom: 50px;
 }
-.redButton:hover{
+button:hover{
     scale: 1.05;
     transition: all 0.15s ease-in 0s;
 }
