@@ -2,6 +2,7 @@
 GROUND_Y = innerHeight - 200
 GROUND_X = 0
 GAP = 100
+INITIAL_SPACE = 600
 PLAYER_HEIGHT = 100
 PLAYER_SPACE = 2 * PLAYER_HEIGHT
 
@@ -231,7 +232,7 @@ function returnRandomWall(){
     height = (GROUND_Y - (80 * r)) - PLAYER_SPACE;
     X_R = (offset + (10 * r_abs))
     X = center.x + X_R + previous_box_x 
-    X = X_GAP + previous_box_x 
+    X = X_GAP + previous_box_x + INITIAL_SPACE
 
     previous_box_x += X_GAP
     Y = GROUND_Y - height
