@@ -10,6 +10,19 @@ Link: https://saadullahkhan3.github.io/TheBigRedButton/
 
 > Win? Get golden glasses. Loss? Get broken glasses.
 
+## Sprits
+> This is model 2 (assets/sprits/player/model2), there is model 1 too (first draft) (assets/sprits/player/model1)
+
+
+### Normal
+![Normal sprit](./assets/sprits/player/model2/normal.png)
+
+### Collided
+![Collided sprit](./assets/sprits/player/model2/collided.png)
+
+### Win
+![Win sprit](./assets/sprits/player/model2/win.png)
+
 > ~~Keep Holding the Big Red Button to move the sunny man, his sun-glasses will broke and his mouth will get opened~~
 
 ~~What the Ultimate Big Red Button do? it moves the sunny man crashs into the brick.~~

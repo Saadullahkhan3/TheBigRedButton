@@ -6,7 +6,7 @@ INITIAL_SPACE = 600
 PLAYER_HEIGHT = 100
 PLAYER_SPACE = 2 * PLAYER_HEIGHT
 
-MAX_OBSTICAL = 10
+MAX_OBSTICAL = 5    // 10 was taking too long
 
 SCORE = 0
 REMAINING_OBS = MAX_OBSTICAL
@@ -210,7 +210,7 @@ const player = new Box({
         y: 100,
     },
     color: "red",
-    imageSrc: "assets/sprits/player/model2/f3c2.png",
+    imageSrc: "assets/sprits/player/model2/normal.png",
     gravityEnabled: true,
     isPlayer: true,
 });
@@ -307,7 +307,7 @@ function animate() {
             b.updateImg("assets/gray.jpg");
         }
         if (collision({player, box2: b})){
-            player.updateImg("assets/sprits/player/model2/f4c.png");
+            player.updateImg("assets/sprits/player/model2/collided.png");
             player.position.x = b.position.x - b.width;        
             COLLISION = true
         }
@@ -344,14 +344,14 @@ function animate() {
         SCREEN_ELEM.style.visibility = "visible";        
         SCREEN_ELEM.style.setProperty('--pseudo-visibility', 'visible');  
         SCREEN_ELEM.style.setProperty('--pseudo-display', 'block'); 
-        player.updateImg("assets/sprits/player/model2/f4c.png")
+        player.updateImg("assets/sprits/player/model2/collided.png")
         console.log("COLLIDED");     
     } else if (REMAINING_OBS == 0){
         SCREEN_ELEM.textContent = `RESPECT! \nSCORE: ${SCORE} \nSCORE MAXXING`;  
         SCREEN_ELEM.style.visibility = "visible";        
         SCREEN_ELEM.style.setProperty('--pseudo-visibility', 'visible');  
         SCREEN_ELEM.style.setProperty('--pseudo-display', 'block');  
-        player.updateImg("assets/sprits/player/model2/f3c2_win.png");
+        player.updateImg("assets/sprits/player/model2/win.png");
         console.log("RESPECT");     
     }
 
